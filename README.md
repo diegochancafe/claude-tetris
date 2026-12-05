@@ -84,7 +84,9 @@ Después abre `http://localhost:8000` en el navegador.
 | `↑` o `X` | Rotar la pieza en sentido horario |
 | `↓`       | Soft drop (bajar más rápido)      |
 | `Espacio` | Hard drop (caída instantánea)     |
-| `P`       | Pausar / reanudar                 |
+| `P` / `Esc` | Abrir / cerrar el menú de pausa |
+
+El menú de pausa permite **Reanudar**, **Reiniciar**, **Ver controles** y elegir el **Nivel inicial** (1–10, se guarda en `localStorage` y se aplica en la próxima partida). Mientras está abierto, los controles del juego quedan bloqueados.
 
 Además, el botón **Tema claro / Tema oscuro** del panel lateral alterna el tema visual. Por defecto el juego arranca en modo oscuro y la preferencia se guarda en `localStorage`.
 
