@@ -223,7 +223,7 @@ const SKINS = {
   },
   neon: {
     name: 'Neon',
-    colors: [null, '#00ffff', '#ffee00', '#d500ff', '#39ff14', '#ff1744', '#2979ff', '#ff9100'],
+    colors: [null, '#00ffff', '#ffee00', '#d500ff', '#39ff14', '#ff1744', '#2979ff', '#ff9100', '#e0e0ff'],
     draw(context, px, py, size, color) {
       context.shadowColor = color;
       context.shadowBlur = 12;
@@ -241,7 +241,7 @@ const SKINS = {
   },
   pastel: {
     name: 'Pastel',
-    colors: [null, '#a8e6ef', '#fff1b8', '#d9b8f0', '#b8e6c1', '#f5b8bd', '#b8d4f5', '#ffd9b0'],
+    colors: [null, '#a8e6ef', '#fff1b8', '#d9b8f0', '#b8e6c1', '#f5b8bd', '#b8d4f5', '#ffd9b0', '#d3dde3'],
     draw(context, px, py, size, color) {
       roundedPath(context, px + 1.5, py + 1.5, size - 3, size - 3, 7);
       context.fillStyle = color;
@@ -253,7 +253,7 @@ const SKINS = {
   },
   pixel: {
     name: 'Pixel art',
-    colors: [null, '#29c5d6', '#f2c200', '#9c3fc0', '#3fae4a', '#d63a3a', '#3a74d6', '#e8851a'],
+    colors: [null, '#29c5d6', '#f2c200', '#9c3fc0', '#3fae4a', '#d63a3a', '#3a74d6', '#e8851a', '#78909c'],
     draw(context, px, py, size, color) {
       const u = Math.max(2, Math.round(size / 10)); // "píxel" del bloque
       context.fillStyle = color;
