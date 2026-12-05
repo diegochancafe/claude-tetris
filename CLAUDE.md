@@ -27,6 +27,8 @@ Key invariants that span several functions:
 - **Speed/level:** `level = floor(lines/10) + 1` and `dropInterval = max(100, 1000 - (level-1)*90)`. Both are recomputed only inside `clearLines`.
 - **Rendering:** `draw()` repaints everything each frame in this order: grid, locked board, ghost (alpha 0.2), current piece. `drawNext()` runs only from `spawn()`. The HUD (`updateHUD`) updates only on events, never per frame.
 
+- **Arranque y records:** al cargar NO se llama a `init()`: se pone `gameOver = true` y `showStart()` muestra el overlay con título, tabla de records y botón "Jugar" (`#restart-btn`, que llama a `init()`). La sección `// ---- Records ----` de `game.js` gestiona `localStorage` (`tetris-records`: top 5 `[{name, score, lines, combo, date}]`; `tetris-bests`: `{combo, lines}` históricos), siempre en try/catch. `endGame()` llama a `onGameOver()`, que guarda bests y, si la puntuación entra al top 5, muestra el formulario de nombre. Las filas se construyen con `textContent` (nunca `innerHTML`). El `keydown` global ignora eventos cuyo `target` es un `<input>`. `combo`/`maxCombo` se actualizan en `clearLines` (reset en `init`).
+
 ## Coupled values (change together)
 
 - `COLS × BLOCK` and `ROWS × BLOCK` in `game.js` must match the `width`/`height` of `<canvas id="board">` in `index.html` (currently 300×600).
