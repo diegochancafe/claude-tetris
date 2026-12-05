@@ -50,11 +50,25 @@
       </aside>
     </div>
 
-    <div id="overlay" class="overlay hidden">
+    <div id="overlay" class="overlay">
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
-        <button id="restart-btn">Reiniciar</button>
+        <div id="records" class="records hidden">
+          <span class="label">MEJORES PUNTUACIONES</span>
+          <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Combo</th></tr></thead>
+            <tbody id="records-body"></tbody>
+          </table>
+          <p id="records-bests"></p>
+          <p id="record-msg"></p>
+          <div id="record-form" class="record-form hidden">
+            <input id="name-input" type="text" maxlength="12" value="Jugador" aria-label="Nombre" autocomplete="off" />
+            <button id="save-record-btn" type="button">Guardar</button>
+          </div>
+          <button id="reset-records-btn" type="button">Borrar records</button>
+        </div>
+        <button id="restart-btn">Jugar</button>
       </div>
     </div>
     </div>
