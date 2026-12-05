@@ -228,9 +228,10 @@ const SKINS = {
       context.shadowColor = color;
       context.shadowBlur = 12;
       context.fillStyle = color;
-      context.globalAlpha *= 0.35;
+      const a = context.globalAlpha;
+      context.globalAlpha = a * 0.35;
       context.fillRect(px + 2, py + 2, size - 4, size - 4);
-      context.globalAlpha /= 0.35;
+      context.globalAlpha = a;
       context.strokeStyle = color;
       context.lineWidth = 2;
       context.strokeRect(px + 2, py + 2, size - 4, size - 4);
