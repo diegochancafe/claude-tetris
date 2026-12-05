@@ -25,7 +25,7 @@ Key invariants that span several functions:
 - **Collision is the single source of truth.** `collide(shape, ox, oy)` is used for movement, rotation (`tryRotate` tries the kicks `[0,-1,1,-2,2]`), gravity, ghost projection (`ghostY`) and game-over detection (`spawn` collides immediately → `endGame`). Cells with `y < 0` are allowed (above the board).
 - **Game loop:** `loop` runs on `requestAnimationFrame` and adds frame deltas to `dropAccum`; when that reaches `dropInterval` the piece falls one row or `lockPiece()` runs (`merge` → `clearLines` → `spawn`). Pausing and game over stop the loop with `cancelAnimationFrame(animId)`, and unpausing restarts it by calling `loop` directly.
 - **Speed/level:** `level = floor(lines/10) + 1` and `dropInterval = max(100, 1000 - (level-1)*90)`. Both are recomputed only inside `clearLines`.
-- **Rendering:** `draw()` repaints everything each frame in this order: grid, locked board, ghost (alpha 0.2), current piece. `drawNext()` runs only from `spawn()`. The HUD (`updateHUD`) updates only on events, never per frame.
+- **Rendering:** `draw()` repaints everything each frame in this order: grid, locked board, ghost (alpha 0.2), current piece. `drawBlock()` keeps its signature but delegates to the active skin (`SKINS[activeSkin]`: `colors` palette + `draw(ctx, px, py, size, color)`); skins are applied with `applySkin()` (sets `data-skin` on `<html>`, re-reads cached `gridColor`, repaints). `drawNext()` runs only from `spawn()`. The HUD (`updateHUD`) updates only on events, never per frame.
 
 ## Coupled values (change together)
 

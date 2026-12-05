@@ -222,3 +222,38 @@ kbd {
 #restart-btn:hover {
   background: var(--accent-hover);
 }
+
+/* ---- Skins ---- */
+#skin-select {
+  background: var(--board-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+#skin-select:hover {
+  border-color: var(--accent);
+}
+
+/* Neon: tablero negro en ambos temas */
+:root[data-skin="neon"] {
+  --board-bg: #000000;
+  --grid: #1c1c2a;
+}
+
+:root[data-skin="neon"] #board,
+:root[data-skin="neon"] #next-canvas {
+  border-color: #00e5ff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+/* Pastel: tablero suave */
+:root[data-skin="pastel"] {
+  --board-bg: #5b5470;
+  --grid: rgba(255, 255, 255, 0.12);
+}
