@@ -301,6 +301,7 @@ function init() {
   combo = 0;
   maxCombo = 0;
   hideRecordsUI();
+  restartBtn.textContent = 'Reiniciar';
   dropInterval = 1000;
   dropAccum = 0;
   lastTime = performance.now();
@@ -441,8 +442,8 @@ function onGameOver() {
     recordMsg.textContent = '¡Entraste al top 5!';
     nameInput.value = 'Jugador';
     recordForm.classList.remove('hidden');
-    nameInput.focus();
-    nameInput.select();
+    // pequeño retraso para no capturar teclas que el jugador aún esté pulsando
+    setTimeout(() => { if (pendingRecord) { nameInput.focus(); nameInput.select(); } }, 600);
   } else {
     pendingRecord = null;
     recordForm.classList.add('hidden');
@@ -474,6 +475,8 @@ resetBtn.addEventListener('click', () => {
   resetBtn.blur();
   if (!confirm('¿Borrar todos los records?')) return;
   try { localStorage.removeItem('tetris-records'); localStorage.removeItem('tetris-bests'); } catch (e) { /* ignorar */ }
+  pendingRecord = null;
+  recordForm.classList.add('hidden');
   recordMsg.textContent = '';
   renderRecords(-1);
 });
